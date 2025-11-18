@@ -2,18 +2,15 @@ import { Request, Response } from "express";
 import { products } from "../data/products";
 import { Product } from "../interfaces/Product";
 
-// GET /products
 export const getProducts = (req: Request, res: Response) => {
   let filtered = [...products];
 
   const { category, minPrice, maxPrice } = req.query;
 
-  // Filtro por categoría
   if (category) {
     filtered = filtered.filter(p => p.category === String(category));
   }
 
-  // Validaciones numéricas
   if (minPrice !== undefined) {
     if (isNaN(Number(minPrice))) {
       return res.status(400).json({ error: "minPrice must be a number" });
@@ -31,7 +28,6 @@ export const getProducts = (req: Request, res: Response) => {
   return res.json(filtered);
 };
 
-// GET /products/:id
 export const getProductById = (req: Request, res: Response) => {
   const id = Number(req.params.id);
 
@@ -48,7 +44,6 @@ export const getProductById = (req: Request, res: Response) => {
   return res.json(product);
 };
 
-// POST /products
 export const createProduct = (req: Request, res: Response) => {
   const { name, price, category } = req.body;
 
@@ -68,7 +63,6 @@ export const createProduct = (req: Request, res: Response) => {
   return res.status(201).json(newProduct);
 };
 
-// PUT /products/:id
 export const updateProduct = (req: Request, res: Response) => {
   const id = Number(req.params.id);
   const product = products.find(p => p.id === id);
@@ -86,7 +80,6 @@ export const updateProduct = (req: Request, res: Response) => {
   return res.json(product);
 };
 
-// DELETE /products/:id
 export const deleteProduct = (req: Request, res: Response) => {
   const id = Number(req.params.id);
 
@@ -96,7 +89,6 @@ export const deleteProduct = (req: Request, res: Response) => {
     return res.status(404).json({ error: "Product not found" });
   }
 
-  // Reescribimos el array excluyendo el id
   const index = products.findIndex(p => p.id === id);
   products.splice(index, 1);
 

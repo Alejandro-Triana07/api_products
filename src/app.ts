@@ -5,7 +5,6 @@ const app = express();
 
 app.use(express.json());
 
-// Rutas
 app.use("/products", productsRoutes);
 
 export default app;
